@@ -85,7 +85,7 @@
            *
            
               
-LOCATORS :
+1- LOCATORS :
           
            const loginButton = page.locator('#login');
 
@@ -137,7 +137,7 @@ LOCATORS :
           await page.getByTestId("")//You can locate the element by it's test id attribute.
 
           
-InputBox & RadioButton & DropDown & check Box & assertion :
+2- InputBox & RadioButton & DropDown & check Box & assertion :
 
      Locator Methods → Find, interact with, or inspect elements.
      Assertion Methods: Used to validate whether the application is behaving as expected. These are used with expect().
@@ -294,13 +294,9 @@ These are used with `expect(page)`, not `expect(locator)`.
 | `toHaveURL()` | Verifies the current page URL; accepts a string or regular expression. | `await expect(page).toHaveURL(/dashboard/);` |
 | `toHaveTitle()` | Verifies the browser page's document title. | `await expect(page).toHaveTitle("Dashboard");` |   
 
+3- Fixutre :
 
-Date Picker : 
 
-              1. direct using fill : 
-                 const fromDate = page.getByPlaceholder("yyyy-dd-mm").first();
-                   await fromDate.fill("2025-02-02");
-              2. Handle calender:
 
 -----------------------------------------------------------------TS--------------------------------------------------------------------
 
