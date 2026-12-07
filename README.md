@@ -1,4 +1,4 @@
-  TS/PR:
+   TS/PR:
 
                * JS (ES3 -ES6)* 
                  ESMAScript-(standerd (rule and regulation) to which all JS new  code must comply)
@@ -314,8 +314,204 @@ These are used with `expect(page)`, not `expect(locator)`.
                    await  context_Page1.waitForTimeout(5000);
                     await  context_Page2.waitForTimeout(50000);
                   });
+                  
+            Browser Context configuration options :
+            These options are provided while creating a context.
+            
+               const context = await browser.newContext({
+    // Configuration options
+                  });
+     import { test, expect, devices } from "@playwright/test";
+
+test("Browser Context - All Configurations", async ({ browser }) => {
+
+    const context = await browser.newContext({
+
+        // ==========================================
+        // 1. SCREEN AND DEVICE CONFIGURATION
+        // ==========================================
+
+        // Load predefined desktop device settings
+        ...devices["Desktop Chrome"],
+
+        // Set visible browser page size
+        viewport: {
+            width: 1920,
+            height: 1080
+        },
+
+        // Simulate screen resolution
+        screen: {
+            width: 1920,
+            height: 1080
+        },
+
+        // Set pixel density
+        deviceScaleFactor: 1,
+
+        // Enable or disable mobile browser behaviour
+        isMobile: false,
+
+        // Enable or disable touch support
+        hasTouch: false,
+
+        // Customize browser identification
+        userAgent: "PlaywrightAutomation/1.0",
 
 
+        // ==========================================
+        // 2. LOCATION AND LANGUAGE CONFIGURATION
+        // ==========================================
+
+        // Simulate Pune GPS location
+        geolocation: {
+            latitude: 18.5204,
+            longitude: 73.8567,
+            accuracy: 100
+        },
+
+        // Automatically grant browser permissions
+        permissions: [
+            "geolocation",
+            "notifications"
+        ],
+
+        // Set language and regional preferences
+        locale: "en-IN",
+
+        // Set browser timezone
+        timezoneId: "Asia/Kolkata",
+
+
+        // ==========================================
+        // 3. NETWORK AND SECURITY CONFIGURATION
+        // ==========================================
+
+        // Enable or disable internet connectivity
+        offline: false,
+
+        // Ignore HTTPS certificate errors
+        ignoreHTTPSErrors: false,
+
+        // Add custom HTTP request headers
+        extraHTTPHeaders: {
+            "X-Environment": "QA",
+            "X-Test-Type": "Automation"
+        },
+
+        // HTTP Basic Authentication
+        // Requires an HTTP authentication protected site
+        /*
+        httpCredentials: {
+            username: "testuser",
+            password: "testpassword",
+            origin: "https://qa.example.com"
+        },
+        */
+
+        // Configure network proxy
+        // Requires an active proxy server
+        /*
+        proxy: {
+            server: "http://localhost:8080",
+            username: "proxyuser",
+            password: "proxypassword",
+            bypass: "localhost"
+        },
+        */
+
+        // Allow or block service workers
+        serviceWorkers: "block",
+
+        // Client certificate authentication
+        // Requires valid certificate files
+        /*
+        clientCertificates: [
+            {
+                origin: "https://qa.example.com",
+                certPath: "./certs/client.pem",
+                keyPath: "./certs/client-key.pem"
+            }
+        ],
+        */
+
+
+        // ==========================================
+        // 4. AUTHENTICATION CONFIGURATION
+        // ==========================================
+
+        // Load saved login session
+        // Requires an existing auth.json file
+        /*
+        storageState: "./auth.json",
+        */
+
+
+        // ==========================================
+        // 5. RECORDING AND DOWNLOAD CONFIGURATION
+        // ==========================================
+
+        // Record video of test execution
+        recordVideo: {
+            dir: "videos/",
+            size: {
+                width: 1280,
+                height: 720
+            }
+        },
+
+        // Record network requests and responses
+        recordHar: {
+            path: "network/network.har",
+            mode: "full",
+            content: "embed"
+        },
+
+        // Automatically accept file downloads
+        acceptDownloads: true,
+
+
+        // ==========================================
+        // 6. APPEARANCE AND ACCESSIBILITY
+        // ==========================================
+
+        // Simulate dark mode preference
+        colorScheme: "dark",
+
+        // Reduce animations
+        reducedMotion: "reduce",
+
+        // Enable or disable forced color mode
+        forcedColors: "none",
+
+        // Simulate higher contrast preference
+        contrast: "more",
+
+
+        // ==========================================
+        // 7. GENERAL CONFIGURATION
+        // ==========================================
+
+        // Set common application URL
+        baseURL: "https://example.com",
+
+        // Enable or disable JavaScript
+        javaScriptEnabled: true,
+
+        // Bypass Content Security Policy
+        bypassCSP: false,
+
+        // Prevent ambiguous selector matching
+        strictSelectors: true
+
+     Controls the number of physical pixels used to represent one CSS pixel.
+            deviceScaleFactor: 2
+
+    }); 
+    })
+
+     
+                   
 -----------------------------------------------------------------TS--------------------------------------------------------------------
 
  installtion: 
