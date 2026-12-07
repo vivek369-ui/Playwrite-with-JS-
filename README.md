@@ -315,7 +315,7 @@ These are used with `expect(page)`, not `expect(locator)`.
                     await  context_Page2.waitForTimeout(50000);
                   });
                   
-            Browser Context configuration options :
+            1. Browser Context configuration options :
             These options are provided while creating a context.
             
                const context = await browser.newContext({
@@ -323,7 +323,7 @@ These are used with `expect(page)`, not `expect(locator)`.
                   });
      import { test, expect, devices } from "@playwright/test";
 
-test("Browser Context - All Configurations", async ({ browser }) => {
+    test("Browser Context - All Configurations", async ({ browser }) => {
 
     const context = await browser.newContext({
 
@@ -345,6 +345,9 @@ test("Browser Context - All Configurations", async ({ browser }) => {
             width: 1920,
             height: 1080
         },
+        
+        Test applications on simulated mobile and tablet configurations.
+          ...devices["iPhone 13"]
 
         // Set pixel density
         deviceScaleFactor: 1,
@@ -370,10 +373,12 @@ test("Browser Context - All Configurations", async ({ browser }) => {
             accuracy: 100
         },
 
-        // Automatically grant browser permissions
+        // Automatically grant browser permissions 
         permissions: [
             "geolocation",
-            "notifications"
+            "notifications",
+                "camera",
+            "microphone"
         ],
 
         // Set language and regional preferences
@@ -390,7 +395,7 @@ test("Browser Context - All Configurations", async ({ browser }) => {
         // Enable or disable internet connectivity
         offline: false,
 
-        // Ignore HTTPS certificate errors
+        // Ignore HTTPS certificate errors test internal Dev, QA or Staging environments with self-signed or invalid SSL certificates.
         ignoreHTTPSErrors: false,
 
         // Add custom HTTP request headers
@@ -401,7 +406,7 @@ test("Browser Context - All Configurations", async ({ browser }) => {
 
         // HTTP Basic Authentication
         // Requires an HTTP authentication protected site
-        /*
+        /* Access environments protected by HTTP Basic Authentication.
         httpCredentials: {
             username: "testuser",
             password: "testpassword",
