@@ -295,7 +295,25 @@ These are used with `expect(page)`, not `expect(locator)`.
 | `toHaveTitle()` | Verifies the browser page's document title. | `await expect(page).toHaveTitle("Dashboard");` |   
 
 3- Fixutre :
+            
+             * fixture make sure everything your test needs is ready before test start 
+             * browser have a multiple context(incognito  or normal tab) is independent they don't share storage
+                Browser(chrome application)--->Context(operate multiple independent session )---->Page( Tab,window,popup)
 
+                   import { test, chromium } from "@playwright/test";
+                   test("browser fixture", async ({browser})
+                   est("browser fixture", async ({context})
+                   test("browser fixture", async () => {
+                    const browserLanuch = await chromium.launch();
+                    const context1 = await browserLanuch.newContext();
+                    const context2 = await browserLanuch.newContext();
+                    const context_Page1 = await context1.newPage();
+                    const context_Page2 = await context2.newPage();
+                    await  context_Page1.goto("https://www.youtube.com/watch?v=zArw1kPTfC8");
+                  await   context_Page2.goto("https://www.youtube.com/watch?v=zArw1kPTfC8");
+                   await  context_Page1.waitForTimeout(5000);
+                    await  context_Page2.waitForTimeout(50000);
+                  });
 
 
 -----------------------------------------------------------------TS--------------------------------------------------------------------
