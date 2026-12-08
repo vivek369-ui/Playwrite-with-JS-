@@ -294,7 +294,32 @@ These are used with `expect(page)`, not `expect(locator)`.
 | `toHaveURL()` | Verifies the current page URL; accepts a string or regular expression. | `await expect(page).toHaveURL(/dashboard/);` |
 | `toHaveTitle()` | Verifies the browser page's document title. | `await expect(page).toHaveTitle("Dashboard");` |   
 
-3- Fixutre :
+3-Frame : 
+
+         1 page.frameLocator() auto waited :  Locates an iframe using a selector and allows you to interact with elements inside it.
+               const frame = page.frameLocator("#loginFrame");
+               await frame.locator("#username").fill("admin");               
+               await frame.locator("#password").fill("admin123");
+               await frame.getByRole("button", { name: "Login" }).click();
+
+               Return type: FrameLocator
+               Important: You do not need to use await when creating a FrameLocator. Use await when performing actions such as click() and fill().
+
+         2  page.frame() not auto waited:  Retrieves a frame using its name or URL. or  page.frames() :Returns all currently attached frames, including the main frame.
+                           const frame = page.frame({
+                   name: "loginFrame"  or     url: "https://example.com/login"
+               });
+               await frame?.locator("#username").fill("admin");
+            
+        3.  locator.contentFrame() :Converts an existing iframe Locator into a FrameLocator.
+             const iframe = page.locator("#loginFrame");
+               const frame = iframe.contentFrame();
+               await frame.locator("#username").fill("admin");
+
+               page.mainFrame()	Get the main frame
+               frame.childFrames()	Get child frames inside a frame
+
+4- Fixutre :
             
              * fixture make sure everything your test needs is ready before test start 
              * browser have a multiple context(incognito  or normal tab) is independent they don't share storage
